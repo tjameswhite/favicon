@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>squicons test</title>
+    <!--ICONS-->
+    <style>
+        :root { color-scheme: light dark; --line: #8884; --accent: #554dab; }
+        @media (prefers-color-scheme: dark) { :root { --accent: #bad455; } }
+        body { font: 16px/1.5 system-ui, sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; }
+        h1 { margin: 0; }
+        .who { font-size: 1.25rem; color: var(--accent); font-weight: 600; }
+        section { margin: 2rem 0; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border-bottom: 1px solid var(--line); padding: .5rem; text-align: left; vertical-align: top; }
+        th { font-weight: 600; }
+        td.how { font-size: .875rem; opacity: .8; }
+        input { font: inherit; padding: .25rem .4rem; width: 100%; box-sizing: border-box; }
+        input.value { width: 9rem; }
+        .row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: end; }
+        .row label { display: grid; gap: .25rem; min-width: 14rem; flex: 1; }
+        button { font: inherit; padding: .4rem .9rem; cursor: pointer; }
+        pre { background: #8881; padding: 1rem; overflow-x: auto; font-size: .8125rem; }
+        .status { margin-left: .75rem; font-size: .875rem; }
+        details { margin: 1rem 0; }
+    </style>
+</head>
+<body>
+    <h1>squicons test</h1>
+    <p class="who" id="who"></p>
+    <p id="variant"></p>
+
+    <section>
+        <h2>How to read an icon</h2>
+        <p>Each PNG shows its own size, so the number you see is the file the browser picked. <strong>S</strong> means the SVG. If a number is too small to read, zoom in on a screenshot (⌘⇧4, then open it in Preview). The <em>Files requested</em> list below shows what this browser downloaded; a file can be downloaded without being shown.</p>
+        <p>Record what you see as the number, <code>SVG</code>, or a word: <code>generic</code> (browser's placeholder), <code>letter</code> (letter tile), <code>screenshot</code>, <code>not shown</code>, or <code>n/a</code> (this browser has no such place). Leave a field blank if you didn't test it.</p>
+    </section>
+
+    <section>
+        <h2>Browser</h2>
+        <div class="row">
+            <label>Browser version (from its About window) <input id="version" placeholder="e.g. 143.0.7499.40"></label>
+            <label>macOS version (Apple menu › About This Mac) <input id="os" placeholder="e.g. macOS 26.2"></label>
+        </div>
+    </section>
+
+    <section>
+        <h2>Results for this browser and variant</h2>
+        <table>
+            <thead><tr><th>Where</th><th>How to check</th><th>Icon seen</th><th>Note</th></tr></thead>
+            <tbody id="contexts"></tbody>
+        </table>
+        <p><button id="save">Save results</button><span class="status" id="status"></span></p>
+        <datalist id="values">
+            <option value="16"><option value="32"><option value="48"><option value="64">
+            <option value="96"><option value="128"><option value="180"><option value="192">
+            <option value="196"><option value="228"><option value="512"><option value="SVG">
+            <option value="generic"><option value="letter"><option value="screenshot">
+            <option value="not shown"><option value="n/a">
+        </datalist>
+    </section>
+
+    <section>
+        <h2>Files requested</h2>
+        <p>Icon files this browser downloaded from this page's server, oldest first. <button id="refresh">Refresh</button></p>
+        <pre id="requests">Loading…</pre>
+    </section>
+
+    <section>
+        <h2>All results as Markdown</h2>
+        <p>One table per variant, for the README. It includes every browser saved so far. <button id="copy">Copy</button></p>
+        <pre id="markdown"></pre>
+    </section>
+
+    <details>
+        <summary>Icon markup on this page</summary>
+        <pre id="head"></pre>
+    </details>
+
+    <script>
+    const CONFIG = __CONFIG__;
+    const CHROMIUM_NEWTAB = {
+        Chrome: "Open a new tab and add this page as a shortcut (Add shortcut, or it may appear after a few visits).",
+        Brave: "Open a new tab; add this page to Top sites / Favorites if it isn't there.",
+        Vivaldi: "Open a new tab and add this page to Speed Dial (+ tile).",
+        Edge: "Open a new tab and add this page to Quick links (+ tile).",
+    };
+    const CONTEXTS = {
+        Safari: [
+            ["tab", "Tab", "Look at this tab. Try with the tab bar shown (View › Show Tab Bar) and in compact layout if you use it."],
+            ["pinned", "Pinned tab", "Right-click the tab › Pin Tab."],
+            ["bookmark", "Bookmarks sidebar", "Bookmark the page (⌘D), then open the sidebar (⌘⌃1)."],
+            ["favorites", "Start Page Favorites", "Add the page to Favorites (⌘D › Favorites), then open a new tab."],
+            ["frequent", "Start Page Frequently Visited / Recent", "Open a new tab after a few visits."],
+            ["reading", "Reading List", "Add to Reading List (⌘⇧D), then open the sidebar (⌘⌃2)."],
+            ["history", "History", "History › Show All History (⌘Y)."],
+            ["dock", "Add to Dock: Dock icon", "File › Add to Dock…, then look at the Dock (and the icon in the Add to Dock sheet)."],
+        ],
+        _chromium: [
+            ["tab", "Tab", "Look at this tab."],
+            ["bookmarkbar", "Bookmarks bar", "Bookmark the page (⌘D) into the bookmarks bar; show the bar (⌘⇧B)."],
+            ["bookmarkmgr", "Bookmark manager", "Open the bookmark manager (⌘⌥B)."],
+            ["history", "History page", "Open History (⌘Y)."],
+            ["newtab", "New Tab page", null],
+            ["install", "Installed app: Dock / app window", "Use the browser's Install app option (usually in its main menu), then look at the Dock and the app window."],
+            ["sidebar", "Vertical tabs / sidebar", "If the browser has vertical tabs or a sidebar panel, look there; otherwise n/a."],
+        ],
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const browser = CONFIG.browser, variant = CONFIG.variant;
+    const contexts = browser === "Safari" ? CONTEXTS.Safari
+        : CONTEXTS._chromium.map(([k, l, h]) => [k, l, h || CHROMIUM_NEWTAB[browser]]);
+
+    $("who").textContent = `${browser} · ${variant}`;
+    $("variant").textContent = `Variant: ${CONFIG.variantLabel}. Open this page only in ${browser}.`;
+    $("head").textContent = CONFIG.head;
+
+    const tbody = $("contexts");
+    for (const [key, label, how] of contexts) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<th scope="row"></th><td class="how"></td>
+            <td><input class="value" list="values" data-key="${key}" data-field="value" aria-label="${label}: icon seen"></td>
+            <td><input data-key="${key}" data-field="note" aria-label="${label}: note"></td>`;
+        tr.children[0].textContent = label;
+        tr.children[1].textContent = how;
+        tbody.append(tr);
+    }
+
+    let all = {};
+
+    function fill() {
+        const mine = all[browser] || {};
+        $("version").value = mine.version || "";
+        $("os").value = mine.os || "";
+        const ctx = mine.variants?.[variant]?.contexts || {};
+        for (const input of tbody.querySelectorAll("input")) {
+            input.value = ctx[input.dataset.key]?.[input.dataset.field] || "";
+        }
+    }
+
+    function markdown() {
+        const out = [];
+        const tested = CONFIG.browsers.filter((b) => all[b]);
+        if (!tested.length) return "Nothing saved yet.";
+        out.push("Tested on: " + tested.map((b) => `${b} ${all[b].version || "?"}`).join(", ")
+            + (all[tested[0]].os ? `, ${all[tested[0]].os}` : "") + ".");
+        for (const v of Object.keys(CONFIG.variants)) {
+            const cols = tested.filter((b) => all[b].variants?.[v]);
+            if (!cols.length) continue;
+            const labels = new Map();
+            for (const b of cols) {
+                const list = b === "Safari" ? CONTEXTS.Safari : CONTEXTS._chromium;
+                for (const [k, l] of list) if (all[b].variants[v].contexts[k]?.value) labels.set(k, l);
+            }
+            out.push("", `#### ${v}: ${CONFIG.variants[v]}`, "");
+            out.push(`| Where | ${cols.join(" | ")} |`, `| --- | ${cols.map(() => "---").join(" | ")} |`);
+            for (const [k, l] of labels) {
+                const cells = cols.map((b) => {
+                    const c = all[b].variants[v].contexts[k];
+                    const list = b === "Safari" ? CONTEXTS.Safari : CONTEXTS._chromium;
+                    if (!list.some(([key]) => key === k)) return "n/a";
+                    return c?.value || "";
+                });
+                out.push(`| ${l} | ${cells.join(" | ")} |`);
+            }
+            const notes = [];
+            for (const b of cols) for (const [k, c] of Object.entries(all[b].variants[v].contexts))
+                if (c.note) notes.push(`- ${b}, ${labels.get(k) || k}: ${c.note}`);
+            if (notes.length) out.push("", ...notes);
+        }
+        return out.join("\n");
+    }
+
+    async function load() {
+        all = await (await fetch("/api/results")).json();
+        fill();
+        $("markdown").textContent = markdown();
+    }
+
+    async function loadRequests() {
+        const rows = await (await fetch("/api/requests")).json();
+        $("requests").textContent = rows.length
+            ? rows.map((r) => `${r.time}  ${r.status}  ${r.path}`).join("\n")
+            : "Nothing yet. Reload the page, or bookmark/install it, and refresh this list.";
+    }
+
+    $("save").addEventListener("click", async () => {
+        const ctx = {};
+        for (const input of tbody.querySelectorAll("input")) {
+            const v = input.value.trim();
+            if (!v) continue;
+            (ctx[input.dataset.key] ||= {})[input.dataset.field] = v;
+        }
+        const res = await fetch("/api/results", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ version: $("version").value.trim(), os: $("os").value.trim(), contexts: ctx }),
+        });
+        if (!res.ok) { $("status").textContent = `Save failed (${res.status}).`; return; }
+        all = await res.json();
+        $("markdown").textContent = markdown();
+        $("status").textContent = `Saved ${new Date().toLocaleTimeString()}.`;
+    });
+    $("refresh").addEventListener("click", loadRequests);
+    $("copy").addEventListener("click", async () => {
+        await navigator.clipboard.writeText($("markdown").textContent);
+        $("copy").textContent = "Copied";
+        setTimeout(() => ($("copy").textContent = "Copy"), 1500);
+    });
+
+    load();
+    loadRequests();
+    </script>
+</body>
+</html>
