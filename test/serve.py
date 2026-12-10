@@ -26,7 +26,7 @@ RESULTS = TEST / "results"
 RESULTS_JSON = RESULTS / "results.json"
 REQUESTS_CSV = RESULTS / "requests.csv"
 
-BROWSERS = ["Safari", "Chrome", "Brave", "Vivaldi", "Edge"]
+BROWSERS = ["Safari", "Chrome", "Brave", "Vivaldi", "Edge", "Firefox"]
 BASE_PORT = 8100
 
 # Variants are built from favicon.html so the test always matches what the

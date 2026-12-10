@@ -97,6 +97,16 @@
             ["history", "History", "History › Show All History (⌘Y)."],
             ["dock", "Add to Dock: Dock icon", "File › Add to Dock…, then look at the Dock (and the icon in the Add to Dock sheet)."],
         ],
+        Firefox: [
+            ["tab", "Tab", "Look at this tab."],
+            ["pinned", "Pinned tab", "Right-click the tab › Pin Tab."],
+            ["bookmarkbar", "Bookmarks toolbar", "Bookmark the page (⌘D) into the Bookmarks Toolbar; show it with View › Toolbars › Bookmarks Toolbar."],
+            ["bookmarkmgr", "Bookmarks sidebar / Library", "Open the bookmarks sidebar (⌘B), and Bookmarks › Manage Bookmarks."],
+            ["history", "History", "History › Show All History."],
+            ["newtab", "New Tab page", "Open a new tab and add this page as a Shortcut (hover the shortcuts row › Add shortcut, or pin it if it appears)."],
+            ["sidebar", "Vertical tabs / sidebar", "If vertical tabs are on (Settings › General › Browser Layout), look there; otherwise n/a."],
+            ["install", "Installed app: Dock / app window", "Firefox can't install web apps on macOS: record n/a unless you find an option."],
+        ],
         _chromium: [
             ["tab", "Tab", "Look at this tab."],
             ["bookmarkbar", "Bookmarks bar", "Bookmark the page (⌘D) into the bookmarks bar; show the bar (⌘⇧B)."],
@@ -110,8 +120,8 @@
 
     const $ = (id) => document.getElementById(id);
     const browser = CONFIG.browser, variant = CONFIG.variant;
-    const contexts = browser === "Safari" ? CONTEXTS.Safari
-        : CONTEXTS._chromium.map(([k, l, h]) => [k, l, h || CHROMIUM_NEWTAB[browser]]);
+    const listFor = (b) => CONTEXTS[b] || CONTEXTS._chromium;
+    const contexts = listFor(browser).map(([k, l, h]) => [k, l, h || CHROMIUM_NEWTAB[browser]]);
 
     $("who").textContent = `${browser} · ${variant}`;
     $("variant").textContent = `Variant: ${CONFIG.variantLabel}. Open this page only in ${browser}.`;
@@ -151,7 +161,7 @@
             if (!cols.length) continue;
             const labels = new Map();
             for (const b of cols) {
-                const list = b === "Safari" ? CONTEXTS.Safari : CONTEXTS._chromium;
+                const list = listFor(b);
                 for (const [k, l] of list) if (all[b].variants[v].contexts[k]?.value) labels.set(k, l);
             }
             out.push("", `#### ${v}: ${CONFIG.variants[v]}`, "");
@@ -159,7 +169,7 @@
             for (const [k, l] of labels) {
                 const cells = cols.map((b) => {
                     const c = all[b].variants[v].contexts[k];
-                    const list = b === "Safari" ? CONTEXTS.Safari : CONTEXTS._chromium;
+                    const list = listFor(b);
                     if (!list.some(([key]) => key === k)) return "n/a";
                     return c?.value || "";
                 });
