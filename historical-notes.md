@@ -1,24 +1,24 @@
 # Historical tests and results
 
-This test was first run nearly 6 years ago. The results below are largely outdated and kept only for completeness. The table and notes below record the original test run. They are still the only results here for Firefox, Opera, iOS, iPadOS, Android and Windows. The notes identify iOS 13/14, Windows 10, and Edge 18, but do not record a complete test date, browser build, or operating-system build.
+This test was first run nearly six years ago. The results below are largely outdated and kept only for completeness. The table and notes below record the original test run. They are still the only results here for Firefox, Opera, iOS, iPadOS, Android, and Windows. The notes identify iOS 13/14, Windows 10, and Edge 18, but do not record a complete test date, browser build, or operating-system build.
 
 The tests looked at browser tabs, bookmarks, new-tab pages, reading lists, mobile Home Screen icons, and Windows taskbar and Start menu pins.
 
 In addition to the 25 image files, `browserconfig.xml` and `site.webmanifest` provide metadata for Windows tiles and web-app icons. The Windows tile configuration is legacy platform-specific metadata, not a requirement for ordinary browser favicons.
 
-| Icon | Browser tab    | Bookmark       | New Tab | Reading List | Homescreen | TaskBar (Win10) | Startbar (Win10) |
-| ---- | -------------- | -------------- | ------- | ------------ | ---------- | --------------- | ---------------- |
-| 16   | Si, F, E(18)   | F, E(18)       |         |              |            |                 |                  |
-| 32   | Sm,C,F,E,B,V,O | Sm,C,F,E,B,V,O | C,E     |              |            | E(18)           |                  |
-| 48   |                |                | O       |              |            |                 |                  |
-| 70   |                |                |         |              |            |                 | Small            |
-| 120  |                |                |         |              | iPhone     | E               |                  |
-| 150  |                |                |         |              |            |                 | Large            |
-| 152  |                |                |         |              | iPad       |                 |                  |
-| 180  |                |                | Sm,F    | Sm,Si        | Si\*       |                 |                  |
-| 192  | (C,E,V,B)\*\*  | Android        |         |              | Android    | E               |                  |
-| 228  |                |                | F\*\*\* |              |            |                 |                  |
-| SVG  | Sm             |                |         |              |            |                 |                  |
+| Icon | Browser tab    | Bookmark       | New Tab | Reading List | Home Screen | Taskbar (Win10) | Start menu (Win10) |
+| ---- | -------------- | -------------- | ------- | ------------ | ----------- | --------------- | ------------------ |
+| 16   | Si, F, E(18)   | F, E(18)       |         |              |             |                 |                    |
+| 32   | Sm,C,F,E,B,V,O | Sm,C,F,E,B,V,O | C,E     |              |             | E(18)           |                    |
+| 48   |                |                | O       |              |             |                 |                    |
+| 70   |                |                |         |              |             |                 | Small              |
+| 120  |                |                |         |              | iPhone      | E               |                    |
+| 150  |                |                |         |              |             |                 | Large              |
+| 152  |                |                |         |              | iPad        |                 |                    |
+| 180  |                |                | Sm,F    | Sm,Si        | Si\*        |                 |                    |
+| 192  | (C,E,V,B)\*\*  | Android        |         |              | Android     | E               |                    |
+| 228  |                |                | F\*\*\* |              |             |                 |                    |
+| SVG  | Sm             |                |         |              |             |                 |                    |
 
 Key:
 
@@ -28,7 +28,7 @@ Key:
 - V: Vivaldi
 - O: Opera
 - Sm: Safari macOS
-- Si: Sarari iOS/iPadOS
+- Si: Safari iOS/iPadOS
 - E: Edge (Chromium)
 - E(18): Edge 18
 
