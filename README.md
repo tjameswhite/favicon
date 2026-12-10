@@ -1,6 +1,6 @@
 # Favicon Testing with Squicons
 
-Squicons is a test set of favicons for seeing which icons browsers and operating systems select in different contexts. It contains 24 PNG files named for their pixel dimensions and one SVG favicon.
+Squicons is a test set of favicons to help determine which icons browsers and operating systems select in different contexts. It contains 24 PNG files named for their pixel dimensions and one SVG favicon.
 
 Icon selection depends on the browser, operating system, and where the icon is shown. This collection makes it possible to test those choices rather than assume that one size works everywhere.
 
@@ -9,18 +9,23 @@ Icon selection depends on the browser, operating system, and where the icon is s
 For a website today, the minimum is an SVG favicon and a 180×180 Apple touch icon. Every browser tested on macOS used the SVG for the tab. Safari uses the 180 for bookmarks, Favorites and Reading List. To support Safari before version 26, add a 32×32 PNG.
 
 ```html
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
 ```
 
 Leave out the last line if older Safari doesn't matter to you.
+
+**Note:** The results below are currently limited to a localhost test on Mac. More tests are needed on real devices and Windows machines.
 
 ## Beyond the minimum
 
 - **Web app installation.** If people can install your site as an app or add it to the Dock, add a web app manifest with 192×192 and 512×512 icons. Every tested browser that can install web apps took the icon from the manifest.
 - **Home Screen.** The 180 Apple touch icon is also what iPhones use on the Home Screen.
-- **`/favicon.ico`.** Safari and Firefox both requested `/favicon.ico` at the site root, even though no page linked it. Add one if missing-file errors in your logs bother you, or for older software that looks there.
+
+### Optional Extras
+
+- **`/favicon.ico`.** Safari and Firefox both requested `/favicon.ico` at the site root, even though no page linked it. Add one if missing-file errors in your logs bother you, or for older software that looks there, otherwise `.ico` files do not appear to be used anymore.
 - **Dark mode.** You can style an SVG favicon for dark mode with a `prefers-color-scheme` media query. Chrome and Firefox follow it; Safari currently doesn't.
 - **Other sizes.** The other PNGs in this set (16, 48, 64 and so on) exist to test what browsers choose. Apart from the 228, which Safari used when no Apple touch icon was linked, none of them appeared in the December 2026 tests.
 
@@ -34,9 +39,9 @@ Checked December 8, 2026. This is documented or reported behaviour, not the resu
 - **Safari and SVG.** Safari 26.0 (September 2025) added SVG icons and `data:` URL icons. Apple's announcement says SVG icons work everywhere Safari shows an icon, including tabs, bookmarks and Favorites.
 - **Safari ignores dark mode inside SVG favicons.** A `prefers-color-scheme` media query inside an SVG favicon has no effect in Safari 26 ([WebKit bug 309949](https://bugs.webkit.org/show_bug.cgi?id=309949), confirmed, still open). Chrome and Firefox do switch. `squicon-svg.svg` uses such a query, so expect the light-mode colour in Safari.
 - **Safari may not follow `sizes`.** An open WebKit report ([bug 315573](https://bugs.webkit.org/show_bug.cgi?id=315573)) says Safari prefers an ICO file over PNG or SVG and takes the largest image inside it. It also says WebKit reads only the first size in a `sizes` list such as `sizes="16x16 32x32"`. The report's author made these claims; WebKit hasn't fixed or confirmed all of them.
-- **Apple Home Screen.** 180×180 is still the standard `apple-touch-icon` size: a 60-point icon at the iPhone's @3x scale. The same WebKit report says iOS still picks 120×120 and iPadOS 152×152 when those sizes are also offered, which matches the historical results below.
+- **Apple Home Screen.** 180×180 is still the standard `apple-touch-icon` size: a 60-point icon at the iPhone's @3x scale. The same WebKit report says iOS still picks 120×120 and iPadOS 152×152 when those sizes are also offered, which matches the [historical results](historical-notes.md).
 - **Safari Add to Dock (macOS).** Web apps added to the Dock take their icon from the web app manifest. The WebKit report says Safari 26 picks a 512×512 manifest icon over a larger one.
-- **Chromium browsers (Chrome, Brave, Vivaldi, Edge).** Google, Brave, Vivaldi and Microsoft publish no rules for which size appears in tabs, bookmarks or new-tab pages. Third-party guides disagree, so the test kit below is the way to find out.
+- **Chromium browsers (Chrome, Brave, Vivaldi, Edge).** Google, Brave, Vivaldi and Microsoft publish no rules for which size appears in tabs, bookmarks or new-tab pages. Third-party guides disagree, so the test kit below is one way to find out.
 
 ## How to
 
@@ -69,7 +74,7 @@ If you re-test the same browser and variant, delete the bookmark, shortcut or in
 
 ## Test results: December 2026, macOS
 
-Tested December 8 and 9, 2026 with the test kit on macOS 27.0.1:
+Tested on macOS 27.0.1:
 
 - Safari 27.0.1
 - Chrome 158.0.8127.108
@@ -129,60 +134,6 @@ Without the Apple touch icons, Safari's Start Page Favorites, Reading List and b
 - **Vivaldi needs the SVG.** Without it, Vivaldi showed its generic icon in bookmarks, Speed Dial and panels, even though it downloaded the 32 PNG several times. Vivaldi's history page showed no site icons in any variant.
 - **Firefox shows its own icons outside tabs.** Firefox used the SVG, or the 32 PNG without it, in tabs and pinned tabs. Its bookmarks toolbar, bookmarks sidebar and history showed the generic icon in every variant, and its new tab Shortcuts showed a letter tile. Firefox still downloaded the largest icon for those places: the 228 PNG, or the 180 Apple touch icon when 228 wasn't linked. These results may come from testing on `localhost` with caching turned off, so check them on a real site before relying on them. Firefox can't install web apps on macOS.
 - **Safari's Frequently Visited section showed no icon for the test page** in any variant, so it isn't in the tables.
-
-Chrome and Safari were tested twice. The tables use the second run, which corrected the first run's results for Chrome's new tab page and installed app and for Safari's bookmarks sidebar. In the second run, Chrome didn't download its favicon again, and Safari didn't download the SVG again with every icon linked. Both reused icons stored from the first run, although every result matched the first run apart from the three corrected cells.
-
-## Historical tests and results
-
-The table and notes below record the original test run; they are historical observations, not a current browser compatibility matrix. For the browsers covered in the December 2026 macOS tests, the results above replace them. They are still the only results here for Firefox, Opera, iOS, iPadOS, Android and Windows. The notes identify iOS 13/14, Windows 10, and Edge 18, but do not record a complete test date, browser build, or operating-system build.
-
-The tests looked at browser tabs, bookmarks, new-tab pages, reading lists, mobile Home Screen icons, and Windows taskbar and Start menu pins.
-
-In addition to the 25 image files, `browserconfig.xml` and `site.webmanifest` provide metadata for Windows tiles and web-app icons. The Windows tile configuration is legacy platform-specific metadata, not a requirement for ordinary browser favicons.
-
-| Icon | Browser tab    | Bookmark       | New Tab | Reading List | Homescreen | TaskBar (Win10) | Startbar (Win10) |
-| ---- | -------------- | -------------- | ------- | ------------ | ---------- | --------------- | ---------------- |
-| 16   | Si, F, E(18)   | F, E(18)       |         |              |            |                 |                  |
-| 32   | Sm,C,F,E,B,V,O | Sm,C,F,E,B,V,O | C,E     |              |            | E(18)           |                  |
-| 48   |                |                | O       |              |            |                 |                  |
-| 70   |                |                |         |              |            |                 | Small            |
-| 120  |                |                |         |              | iPhone     | E               |                  |
-| 150  |                |                |         |              |            |                 | Large            |
-| 152  |                |                |         |              | iPad       |                 |                  |
-| 180  |                |                | Sm,F    | Sm,Si        | Si\*       |                 |                  |
-| 192  | (C,E,V,B)\*\*  | Android        |         |              | Android    | E               |                  |
-| 228  |                |                | F\*\*\* |              |            |                 |                  |
-| SVG  | Sm             |                |         |              |            |                 |                  |
-
-Key:
-
-- F: Firefox
-- C: Chrome
-- B: Brave
-- V: Vivaldi
-- O: Opera
-- Sm: Safari macOS
-- Si: Sarari iOS/iPadOS
-- E: Edge (Chromium)
-- E(18): Edge 18
-
-### Notes from the original test run
-
-In the tested Chromium-based browsers, the manifest and its 192px icon were downloaded, but the icon was not observed in the tested browser UI. The 192px icon was used for Android Home Screen installation in those tests. These observations are version-specific and should not be assumed for current browsers.
-
-The Windows 10 tests found different behavior between Edge 18 and Chromium-based Edge. The 70px and 150px icons and `browserconfig.xml` were only relevant to the tested Windows tile experience; keep them only if testing that legacy platform behavior.
-
-The Windows 10 taskbar tests observed Edge 18 using the 32px icon, while Chromium-based Edge used 192px when available and otherwise fell back to 120px or 32px.
-
-The Apple Home Screen tests were done with iOS 13 and 14. They observed iOS using the 120px icon, iPadOS using 152px, and both falling back to 180px when smaller icons were unavailable. The test markup used `apple-touch-icon-precomposed`; current markup uses the standard `rel="apple-touch-icon"` relation.
-
-Opera Speed Dial was the only tested context that used the 48px icon; without it, Opera used a screenshot.
-
-The tested Chromium-based browsers used the 32px icon for tabs, bookmarks, and new-tab pages.
-
-Firefox used the 32px icon for tabs and bookmarks, or the 16px icon when available. For the new-tab page, it preferred 228px and fell back to 180px.
-
-Safari on macOS used 32px for tabs and bookmarks, and 180px for Reading List and the new-tab page. In the original SVG test, it used the SVG for the tab only.
 
 ## In short
 
