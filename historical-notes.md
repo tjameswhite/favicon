@@ -20,6 +20,12 @@ In addition to the 25 image files, `browserconfig.xml` and `site.webmanifest` pr
 | 228  |                |                | F\*\*\* |              |             |                 |                    |
 | SVG  | Sm             |                |         |              |             |                 |                    |
 
+\* iOS used the 120 icon and iPadOS the 152; both fell back to 180 when those sizes were missing.
+
+\*\* Chrome, Edge, Vivaldi, and Brave downloaded the 192 manifest icon but never showed it.
+
+\*\*\* Firefox preferred the 228 icon for the new-tab page and fell back to 180 when it was missing.
+
 Key:
 
 - F: Firefox
