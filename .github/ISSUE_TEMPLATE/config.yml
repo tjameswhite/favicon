@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How to run the test kit
+    url: https://github.com/tjameswhite/favicon#run-the-test-kit-macos
+    about: Instructions for testing browsers on your own machine, before you send results.
+  - name: How to test on your own site
+    url: https://github.com/tjameswhite/favicon#test-on-your-site
+    about: Instructions for uploading the squicons to a real site.
