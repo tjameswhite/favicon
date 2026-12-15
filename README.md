@@ -76,6 +76,8 @@ If you re-test the same browser and variant, delete the bookmark, shortcut, or i
 
 Results from Windows, Linux, iOS, iPadOS, Android, and Opera are especially welcome, as are retests of the browsers below. To send yours, open a [Test results issue](https://github.com/tjameswhite/favicon/issues/new?template=test-results.yml). Paste the Markdown from **All results as Markdown** unchanged, or, if you tested on your own site, a table of where you looked and which icon you saw. Include the exact browser and operating system versions, and clear stored icons or use a fresh profile before testing.
 
+For more on testing, changing the test kit, and sending pull requests, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Test results: December 2026, macOS
 
 Tested on macOS 27.0.1:
