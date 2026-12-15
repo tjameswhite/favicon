@@ -1,0 +1,123 @@
+name: Test results
+description: Share which icons a browser or device showed, for the README results tables.
+title: "[Results] <browser> <version> on <OS>"
+labels: ["test-results"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing. Results from devices and platforms not yet in the README (Windows, Linux, iOS, iPadOS, Android, Opera) are especially welcome.
+
+        See [Run the test kit (macOS)](https://github.com/tjameswhite/favicon#run-the-test-kit-macos) or [Test on your site](https://github.com/tjameswhite/favicon#test-on-your-site) for how to test. Please replace the placeholders in the title above.
+
+  - type: markdown
+    attributes:
+      value: "## Environment"
+
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      description: The computer, phone, or tablet you tested on.
+      placeholder: "MacBook Air M3, Pixel 9, iPad Pro 11-inch, Windows desktop"
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and version
+      description: The exact version, not just the name.
+      placeholder: "macOS 27.0.1, Windows 11 24H2, iOS 27.1, Android 17"
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      description: The exact version, from the browser's About page. If you tested several browsers, list each one.
+      placeholder: "Chrome 158.0.8127.108"
+    validations:
+      required: true
+
+  - type: input
+    id: date
+    attributes:
+      label: Test date
+      placeholder: "2026-12-14"
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: "## How it was tested"
+
+  - type: dropdown
+    id: method
+    attributes:
+      label: Test setup
+      options:
+        - Local test kit (test/serve.py)
+        - Squicons uploaded to my own site
+        - Other (describe in Notes)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: variants
+    attributes:
+      label: Variants tested
+      description: Select every variant you tested. With your own site, choose the one that matches your markup.
+      multiple: true
+      options:
+        - "full: everything in favicon.html"
+        - "no-svg: without the SVG"
+        - "no-apple: without the apple-touch-icon links"
+        - "baseline: the recommended set"
+        - "Other markup (describe in Notes)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: results
+    attributes:
+      label: Results
+      description: |
+        Paste the Markdown from **All results as Markdown** on the test page, unchanged. Without the test kit, give a table of each place you checked and the icon you saw: its pixel size, `SVG`, `generic`, `letter`, `not shown`, or `n/a`.
+      placeholder: |
+        | Where         | Chrome |
+        | ------------- | ------ |
+        | Tab           | SVG    |
+        | Bookmarks bar | SVG    |
+    validations:
+      required: true
+
+  - type: textarea
+    id: downloads
+    attributes:
+      label: Downloaded files
+      description: The **Files requested** list from the test page, or the icon requests from your server logs.
+      render: text
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag images here. Especially useful for small icons that are hard to read.
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything unexpected, such as an icon that was downloaded but not shown, or a different result when you tested again.
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I cleared stored icons (bookmarks, history, installed apps) or used a fresh browser profile before testing.
+          required: true
+        - label: I gave the exact browser and operating system versions.
+          required: true

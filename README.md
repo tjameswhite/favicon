@@ -16,7 +16,7 @@ For a website today, the minimum is an SVG favicon and a 180×180 Apple touch ic
 
 Leave out the last line if older Safari doesn't matter to you.
 
-**Note:** The results below are currently limited to a localhost test on a Mac. More tests are needed on real devices and Windows machines.
+**Note:** The results below are currently limited to a localhost test on a Mac. More tests are needed on real devices and Windows machines; see [Contributing results](#contributing-results).
 
 ## Beyond the minimum
 
@@ -71,6 +71,10 @@ The `test/` folder runs the tests on your own machine, with no web server to set
 Each browser and variant has its own port, so cached icons from one test don't carry over to the next. The server only accepts connections from your own Mac. Results are saved to `test/results/results.json` and the download log to `test/results/requests.csv`. Git ignores both files.
 
 If you re-test the same browser and variant, delete the bookmark, shortcut, or installed app first. Browsers keep favicons in their own databases even when the server says not to cache them. Deleting the page's history isn't always enough: Chrome and Safari both reused stored icons in a second run. For a completely fresh test, use a new browser profile, or change `BASE_PORT` in `test/serve.py` so every address is new.
+
+## Contributing results
+
+Results from Windows, Linux, iOS, iPadOS, Android, and Opera are especially welcome, as are retests of the browsers below. To send yours, open a [Test results issue](https://github.com/tjameswhite/favicon/issues/new?template=test-results.yml). Paste the Markdown from **All results as Markdown** unchanged, or, if you tested on your own site, a table of where you looked and which icon you saw. Include the exact browser and operating system versions, and clear stored icons or use a fresh profile before testing.
 
 ## Test results: December 2026, macOS
 

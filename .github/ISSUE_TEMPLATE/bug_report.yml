@@ -1,0 +1,46 @@
+name: Bug report
+description: Something in the test kit, icon files, or README is broken or wrong.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        To report which icons a browser showed, use the **Test results** template instead.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the problem?
+      options:
+        - Test kit (test/serve.py or the test page)
+        - Icon files (squicons/)
+        - favicon.html, site.webmanifest, or browserconfig.xml
+        - README or historical notes
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong
+      description: What happened, and what you expected instead. For a README error, include a source if you have one.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: For test kit problems, include the command you ran and any error output.
+      placeholder: |
+        1. Run `python3 test/serve.py Safari`
+        2. Open the no-svg address in Safari
+        3. Press Save results
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, browser, and Python version, where relevant.
+      placeholder: "macOS 27.0.1, Safari 27.0.1, Python 3.13.1"
